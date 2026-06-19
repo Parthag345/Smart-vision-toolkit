@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Vision Toolkit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🔍 Smart Vision Toolkit</h1>
+      <p class="subtitle">Object detection · Face anonymization · Background removal · Edge detection — all in your browser, powered by OpenCV.</p>
+    </header>
+
+    <main>
+      <section class="panel upload-panel">
+        <form id="visionForm">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="imageInput" name="image" accept="image/*" hidden />
+            <span id="dropzoneText">Drag & drop an image, or click to browse</span>
+            <img id="previewImg" alt="preview" hidden />
+          </label>
+
+          <div class="modes">
+            <label class="mode-option"><input type="radio" name="mode" value="detect" checked /> Object Detection</label>
+            <label class="mode-option"><input type="radio" name="mode" value="face_blur" /> Face Anonymize</label>
+            <label class="mode-option"><input type="radio" name="mode" value="bg_remove" /> Background Removal</label>
+            <label class="mode-option"><input type="radio" name="mode" value="edges" /> Edge Detection</label>
+          </div>
+
+          <button type="submit" id="runBtn">Run</button>
+        </form>
+        <p id="errorMsg" class="error" hidden></p>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Result</h2>
+        <div id="resultWrap">
+          <img id="resultImg" alt="result" hidden />
+          <p id="resultPlaceholder">Output will appear here.</p>
+        </div>
+        <pre id="metaOut" hidden></pre>
+        <a id="downloadLink" hidden download>⬇ Download result</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Open source · MIT License · Built with Flask + OpenCV</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

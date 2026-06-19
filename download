@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+env/
+.venv/
+
+# Models (large binary files - downloaded via download_models.py)
+app/models/*.caffemodel
+app/models/*.prototxt
+
+# Uploaded / generated images
+app/uploads/*
+app/outputs/*
+!app/uploads/.gitkeep
+!app/outputs/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/
+
+# Docker
+*.log

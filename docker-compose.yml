@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  smart-vision-toolkit:
+    build: .
+    image: smart-vision-toolkit:latest
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app/uploads:/srv/app/uploads
+      - ./app/outputs:/srv/app/outputs
+    environment:
+      - PORT=5000
